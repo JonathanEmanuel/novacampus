@@ -1,6 +1,12 @@
 RewriteEngine On
 
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
+# Si la ruta empieza con /api, va al backend PHP
+RewriteRule ^api/?(.*)$ index.php [QSA,L]
 
-RewriteRule ^(.*)$ index.php [QSA,L]
+# Si existe archivo o carpeta, lo sirve normalmente
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Cualquier otra ruta va al frontend React
+RewriteRule ^ index.html [L]

@@ -23,7 +23,7 @@ class Router {
         $method = $_SERVER["REQUEST_METHOD"];
         $uri = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
 
-        $basePath = "/materias/public";
+        $basePath = "/novacampus/public";
         $uri = str_replace($basePath, "", $uri);
 
         foreach ($this->routes[$method] ?? [] as $route => $action) {
